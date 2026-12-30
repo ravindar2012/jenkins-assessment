@@ -4,6 +4,7 @@ pipeline{
       stage('build'){
         steps{
           echo 'building application'
+          sh 'echo Hello World from pipeline > output.txt'
         }
       }
       stage('test'){
@@ -12,4 +13,9 @@ pipeline{
         }
       }
     }
+  post{
+    always{
+        archiveArtifacts artifacts: 'output.txt'
+    }
+  }
 }
